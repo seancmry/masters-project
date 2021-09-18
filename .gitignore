@@ -1,0 +1,26 @@
+# Build
+*.o
+*.a
+*.so
+prog
+mpi-omp/prog
+mpi-omp/**/*.o
+profiling
+*.out
+*.dat
+*.gch
+
+# Editors / OS
+.DS_Store
+*.swp
+*~
+.vscode/
+.idea/
+
+# Heavy artefacts (keep out of git; use Releases if needed)
+report/profiling/
+report/sources/
+report/outputs/
+*.evt
+*.otf2
+*.cubex

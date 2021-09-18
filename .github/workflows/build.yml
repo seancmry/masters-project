@@ -1,0 +1,25 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  serial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install GSL
+        run: sudo apt-get update && sudo apt-get install -y libgsl-dev
+
+      - name: Build serial prog
+        run: make
+
+      - name: Benchmark smoke (sphere)
+        run: ./prog sphere
+
+      - name: Path smoke (short waypoint run)
+        run: ./prog -m sample_map_OpenRooms.txt -n 3
